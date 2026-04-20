@@ -1,0 +1,64 @@
+Ejercicio 1 
+Public class Caja<T> {
+
+private T contenido;
+
+public void guardar(T objeto) {
+this.contenido = objeto;
+}
+
+public T obtener() {
+return contenido;
+}
+
+public void mostrarTipo() {
+if (contenido != null) {
+System.out.println("Tipo: " + contenido.getClass().getName());
+} else {
+System.out.println("La caja está vacía");
+}
+}
+}
+
+Ejercicio 2
+var mayoresA10k = empleados.stream()
+        .filter(e -> e.getSalario() > 10000)
+        .toList();
+
+var nombres = empleados.stream()
+        .map(Empleado::getNombre)
+        .toList();
+
+var promedio = empleados.stream()
+        .mapToDouble(Empleado::getSalario)
+        .average()
+        .orElse(0);
+
+var porDepto = empleados.stream()
+        .collect(Collectors.groupingBy(Empleado::getDepartamento));
+
+var mayor = empleados.stream()
+        .max(Comparator.comparingDouble(Empleado::getSalario))
+        .orElse(null);
+
+
+
+
+
+Ejercicio 3
+Import java.util.*;
+Public class TransformacionNumeros {
+Public static void main (String [] args) {
+
+List<Integer> numeros = Arrays.asList(1,2,3,4,5,6,7,8,9,10);
+
+List<String> resultado = numeros.stream()
+.filter(n -> n % 2 == 0) // pares
+.map(n -> n * n) // cuadrado
+.sorted(Comparator.reverseOrder()) // descendente
+.map(String::valueOf) // a String
+.toList(); // resultado final
+
+resultado.forEach(System.out::println);
+}
+}
